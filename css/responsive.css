@@ -1,0 +1,382 @@
+/* Mobile-first responsive design */
+
+/* Small devices (phones, 576px and down) */
+@media (max-width: 576px) {
+    body {
+        padding: 10px;
+        align-items: flex-start;
+        padding-top: 20px;
+    }
+
+    .game-container {
+        margin: 0;
+        padding: 15px;
+        border-radius: 8px;
+        min-height: calc(100vh - 40px);
+    }
+
+    .game-header h1 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .game-info {
+        flex-direction: column;
+        gap: 15px;
+        padding: 12px;
+    }
+
+    .score-display {
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .score-item {
+        font-size: 1rem;
+    }
+
+    .current-player {
+        justify-content: center;
+        font-size: 0.9rem;
+    }
+
+    /* Mobile board adjustments */
+    .game-board {
+        max-width: 100%;
+        margin: 15px auto;
+        padding: 8px;
+        gap: 1px;
+    }
+
+    .board-cell {
+        min-height: 40px;
+        border-radius: 2px;
+    }
+
+    .piece {
+        width: 28px;
+        height: 28px;
+        border-width: 1px;
+    }
+
+    .board-cell.valid-move::after {
+        width: 16px;
+        height: 16px;
+        border-width: 1px;
+    }
+
+    /* Mobile controls */
+    .difficulty-selection h3 {
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+    }
+
+    .difficulty-btn {
+        padding: 8px 16px;
+        margin: 2px;
+        font-size: 0.9rem;
+        display: block;
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .game-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .action-btn {
+        width: 100%;
+        padding: 14px;
+        font-size: 1rem;
+    }
+
+    .game-status {
+        margin: 10px 0;
+        padding: 8px;
+    }
+
+    #status-message {
+        font-size: 0.9rem;
+    }
+
+    /* Modal adjustments */
+    .modal-content {
+        padding: 20px;
+        margin: 20px;
+    }
+
+    .modal-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .modal-content p {
+        font-size: 1rem;
+    }
+}
+
+/* Medium devices (tablets, 768px and down) */
+@media (max-width: 768px) and (min-width: 577px) {
+    .game-container {
+        max-width: 500px;
+        padding: 18px;
+    }
+
+    .game-header h1 {
+        font-size: 2.2rem;
+    }
+
+    .game-board {
+        max-width: 400px;
+        padding: 9px;
+    }
+
+    .board-cell {
+        min-height: 45px;
+    }
+
+    .piece {
+        width: 32px;
+        height: 32px;
+    }
+
+    .difficulty-btn {
+        padding: 9px 18px;
+        margin: 0 3px;
+    }
+
+    .action-btn {
+        padding: 11px 22px;
+    }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+    .game-container {
+        max-width: 650px;
+        padding: 25px;
+    }
+
+    .game-header h1 {
+        font-size: 3rem;
+    }
+
+    .game-board {
+        max-width: 520px;
+        padding: 12px;
+    }
+
+    .board-cell {
+        min-height: 60px;
+    }
+
+    .piece {
+        width: 40px;
+        height: 40px;
+    }
+
+    .board-cell.valid-move::after {
+        width: 24px;
+        height: 24px;
+    }
+
+    .game-info {
+        padding: 18px;
+    }
+
+    .score-item {
+        font-size: 1.2rem;
+    }
+
+    .difficulty-btn {
+        padding: 12px 25px;
+        margin: 0 8px;
+    }
+
+    .action-btn {
+        padding: 14px 28px;
+        font-size: 1.1rem;
+    }
+}
+
+/* Landscape orientation adjustments for mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+    body {
+        align-items: flex-start;
+        padding-top: 10px;
+    }
+
+    .game-container {
+        min-height: auto;
+        margin: 10px auto;
+    }
+
+    .game-header {
+        margin-bottom: 15px;
+    }
+
+    .game-header h1 {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+    }
+
+    .game-info {
+        padding: 10px;
+        margin-bottom: 8px;
+    }
+
+    .game-board {
+        margin: 10px auto;
+        max-width: 350px;
+    }
+
+    .board-cell {
+        min-height: 35px;
+    }
+
+    .piece {
+        width: 25px;
+        height: 25px;
+    }
+
+    .game-controls {
+        margin: 15px 0;
+    }
+
+    .difficulty-selection {
+        margin-bottom: 15px;
+    }
+
+    .difficulty-btn {
+        padding: 6px 12px;
+        margin: 2px;
+        font-size: 0.8rem;
+    }
+
+    .action-btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+
+    .game-status {
+        margin: 8px 0;
+        padding: 6px;
+    }
+}
+
+/* Touch-friendly enhancements */
+@media (pointer: coarse) {
+    .board-cell {
+        min-height: 44px; /* Minimum touch target size */
+    }
+
+    .difficulty-btn,
+    .action-btn {
+        min-height: 44px;
+        touch-action: manipulation; /* Disable double-tap zoom */
+    }
+
+    .board-cell:hover {
+        transform: none; /* Disable hover effects on touch devices */
+    }
+
+    .difficulty-btn:hover,
+    .action-btn:hover {
+        transform: none;
+    }
+
+    /* Add active states for touch feedback */
+    .board-cell:active {
+        background: #5a8c69;
+        transform: scale(0.98);
+    }
+
+    .difficulty-btn:active {
+        transform: scale(0.98);
+    }
+
+    .action-btn:active {
+        transform: scale(0.98);
+    }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .piece {
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+
+    .game-board {
+        box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.4);
+    }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+    .piece,
+    .board-cell,
+    .difficulty-btn,
+    .action-btn {
+        transition: none;
+    }
+
+    .piece.flipping {
+        animation: none;
+    }
+
+    .board-cell:hover,
+    .difficulty-btn:hover,
+    .action-btn:hover {
+        transform: none;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+
+    .game-container {
+        background: #2d3748;
+        color: #e2e8f0;
+    }
+
+    .game-info {
+        background: #4a5568;
+    }
+
+    .game-status {
+        background: #4a5568;
+        border-left-color: #63b3ed;
+    }
+
+    #status-message {
+        color: #63b3ed;
+    }
+
+    .modal-content {
+        background: #2d3748;
+        color: #e2e8f0;
+    }
+
+    .modal-content h2 {
+        color: #63b3ed;
+    }
+
+    .difficulty-btn {
+        background: #4a5568;
+        border-color: #718096;
+        color: #e2e8f0;
+    }
+
+    .difficulty-btn:hover {
+        background: #718096;
+    }
+
+    .difficulty-btn.selected {
+        background: #63b3ed;
+        color: #1a202c;
+        border-color: #63b3ed;
+    }
+}
